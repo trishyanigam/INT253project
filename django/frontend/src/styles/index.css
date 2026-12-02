@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream-50 text-char font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tightish; }
+  ::selection { background: #2A2825; color: #FBF7EF; }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-pill;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium
+           transition-all duration-300 ease-out-soft text-sm;
+  }
+  .btn-primary {
+    @apply btn bg-char text-cream-50 hover:bg-earth-dark hover:translate-y-[-1px] shadow-soft;
+  }
+  .btn-ghost {
+    @apply btn text-char hover:bg-white/60;
+  }
+  .btn-outline {
+    @apply btn border border-char/20 text-char hover:border-char hover:bg-char hover:text-cream-50;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs
+           bg-cream-100 text-char-soft border border-sand/40;
+  }
+  .section { @apply max-w-7xl mx-auto px-6 md:px-10; }
+  .eyebrow { @apply uppercase tracking-[0.25em] text-[11px] text-olive-dark font-semibold; }
+  .card {
+    @apply rounded-2xl overflow-hidden bg-white border border-sand/30
+           shadow-soft hover:shadow-pill transition-all duration-500 ease-out-soft;
+  }
+  .input {
+    @apply w-full bg-white/80 border border-sand/50 rounded-full px-5 py-3
+           text-sm placeholder:text-char-soft/60
+           focus:outline-none focus:border-char focus:bg-white;
+  }
+  .label { @apply block text-xs uppercase tracking-widest text-char-soft mb-2; }
+  .hero-gradient {
+    background: linear-gradient(180deg, rgba(42,40,37,0) 40%, rgba(42,40,37,0.6) 90%);
+  }
+}
+
+.fade-up { opacity:0; transform: translateY(16px); animation: fadeUp .9s .1s ease-out-soft forwards; }
+@keyframes fadeUp { to { opacity:1; transform:none; } }
+
+/* Cinematic hero: slow ken-burns */
+.kenburns { animation: kenburns 18s ease-out both; }
+@keyframes kenburns {
+  from { transform: scale(1.02) translate3d(0,0,0); }
+  to   { transform: scale(1.14) translate3d(-1%, -2%, 0); }
+}
+
+/* Marquee for the "India" band */
+.marquee { display:flex; gap:3rem; width:max-content; animation: marquee 48s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Headline letter reveal */
+.wordmask { overflow:hidden; display:inline-block; }
+.wordmask > span { display:inline-block; }
+
+/* Pulse dot */
+.pulse-dot::after {
+  content:''; position:absolute; inset:-6px; border-radius:9999px;
+  box-shadow: 0 0 0 2px currentColor; opacity:.3; animation: pulsering 2s ease-out infinite;
+}
+@keyframes pulsering { 0%{transform:scale(.7);opacity:.6} 100%{transform:scale(1.3);opacity:0} }
+
+/* Scrolling progress bar for the manifesto section */
+.rail { position:relative; }
+.rail::before {
+  content:''; position:absolute; left:50%; top:0; bottom:0; width:1px;
+  background:linear-gradient(to bottom, transparent, #C9B590 20%, #C9B590 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .marquee, .fade-up, .pulse-dot::after { animation: none !important; }
+  * { transition: none !important; }
+}
+
+/* ========================================================================
+   DARK MODE — class-based, warm palette
+   ======================================================================== */
+:root {
+  --d-bg:         #15130f;   /* deepest warm black */
+  --d-bg-2:       #1c1915;   /* main surface */
+  --d-card:       #221f1a;   /* cards */
+  --d-card-2:     #2a2621;   /* elevated / chip */
+  --d-border:     rgba(201,181,144,0.12);
+  --d-border-2:   rgba(201,181,144,0.20);
+  --d-text:       #F3EBDA;
+  --d-text-soft:  #B5AD9C;
+  --d-text-dim:   #807868;
+  --d-accent:     #B8C480;   /* olive light-dark for links/eyebrow */
+  --d-accent-warm:#D4A373;   /* sand-ish highlight */
+}
+
+html.dark { color-scheme: dark; }
+
+.dark body { background: var(--d-bg); color: var(--d-text); }
+.dark ::selection { background: var(--d-accent); color: var(--d-bg); }
+
+/* Component overrides */
+.dark .card {
+  background: var(--d-card) !important;
+  border-color: var(--d-border) !important;
+  color: var(--d-text);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 20px 60px -30px rgba(0,0,0,0.6);
+}
+.dark .chip {
+  background: var(--d-card-2) !important;
+  color: var(--d-text-soft) !important;
+  border-color: var(--d-border-2) !important;
+}
+.dark .input {
+  background: var(--d-card) !important;
+  border-color: var(--d-border-2) !important;
+  color: var(--d-text) !important;
+}
+.dark .input::placeholder { color: var(--d-text-dim) !important; }
+.dark .input:focus { background: var(--d-card-2) !important; border-color: var(--d-text-soft) !important; }
+
+.dark .btn-primary { background: var(--d-text) !important; color: var(--d-bg) !important; }
+.dark .btn-primary:hover { background: var(--d-accent-warm) !important; color: var(--d-bg) !important; }
+.dark .btn-ghost { color: var(--d-text) !important; }
+.dark .btn-ghost:hover { background: rgba(243,235,218,0.08) !important; }
+.dark .btn-outline { border-color: var(--d-border-2) !important; color: var(--d-text) !important; }
+.dark .btn-outline:hover { background: var(--d-text) !important; color: var(--d-bg) !important; border-color: var(--d-text) !important; }
+
+.dark .glass {
+  background: rgba(28,25,21,0.75) !important;
+  border-color: rgba(243,235,218,0.08) !important;
+  color: var(--d-text);
+}
+
+.dark .eyebrow { color: var(--d-accent) !important; }
+.dark .label   { color: var(--d-text-soft) !important; }
+
+/* Common tailwind utility re-skins — background tokens */
+.dark .bg-cream-50  { background-color: var(--d-bg) !important; }
+.dark .bg-cream-100 { background-color: var(--d-card) !important; }
+.dark .bg-cream-200 { background-color: var(--d-card-2) !important; }
+.dark .bg-white     { background-color: var(--d-card) !important; }
+.dark .bg-white\/40,
+.dark .bg-white\/60,
+.dark .bg-white\/70,
+.dark .bg-white\/80,
+.dark .bg-white\/95 { background-color: rgba(34,31,26,0.85) !important; }
+
+/* Text colours */
+.dark .text-char        { color: var(--d-text) !important; }
+.dark .text-char-soft   { color: var(--d-text-soft) !important; }
+.dark .text-char-soft\/70,
+.dark .text-char-soft\/60 { color: var(--d-text-dim) !important; }
+.dark .text-char\/90    { color: var(--d-text) !important; }
+
+/* Borders */
+.dark .border-sand,
+.dark .border-sand\/30,
+.dark .border-sand\/40,
+.dark .border-sand\/50,
+.dark .border-sand\/60 { border-color: var(--d-border) !important; }
+.dark .border-char\/20 { border-color: var(--d-border-2) !important; }
+.dark .divide-sand\/40 > :not([hidden]) ~ :not([hidden]) { border-color: var(--d-border) !important; }
+
+/* Gradients used on hero/CTA — keep the darkening behaviour */
+.dark .from-cream-50 { --tw-gradient-from: var(--d-bg) var(--tw-gradient-from-position) !important; }
+.dark .to-cream-50   { --tw-gradient-to:   var(--d-bg) var(--tw-gradient-to-position) !important; }
+.dark .from-cream-100{ --tw-gradient-from: var(--d-card) var(--tw-gradient-from-position) !important; }
+
+/* Coloured utility cards — tint, don't bleach */
+.dark .bg-olive\/5  { background-color: rgba(154,168,115,0.10) !important; }
+.dark .bg-olive\/10 { background-color: rgba(154,168,115,0.15) !important; }
+.dark .bg-earth\/5  { background-color: rgba(139,94,60,0.14)  !important; }
+.dark .bg-earth\/10 { background-color: rgba(139,94,60,0.20)  !important; }
+.dark .bg-sand\/20  { background-color: rgba(230,211,179,0.08) !important; }
+.dark .bg-sand\/40  { background-color: rgba(230,211,179,0.14) !important; }
+.dark .bg-sand\/50  { background-color: rgba(230,211,179,0.16) !important; }
+
+/* Inverted buttons in hero (cream-on-dark) stay readable */
+.dark .bg-cream-50.\!text-char,
+.dark .\!bg-cream-50.\!text-char { color: var(--d-bg) !important; }
+
+/* Leaflet popups on dark */
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: var(--d-card) !important;
+  color: var(--d-text) !important;
+}
+.dark .leaflet-container { background: var(--d-bg-2); }
+
+/* Scrollbar on dark */
+.dark ::-webkit-scrollbar { background: var(--d-bg); }
+.dark ::-webkit-scrollbar-thumb { background: var(--d-card-2); border-radius: 6px; }
